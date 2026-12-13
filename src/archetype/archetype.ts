@@ -392,6 +392,19 @@ export class Archetype {
 
     return this.getRegularComponent(entityId, index, componentType);
   }
+  /** Check wildcard relation presence without materializing relation tuples. */
+  hasWildcardRelation(entityId: EntityId, componentType: WildcardRelationId<any>): boolean {
+    const componentId = getComponentIdFromRelationId(componentType);
+    if (componentId === undefined) return false;
+
+    if (this.sparseRelations.hasRelationOfComponent(entityId, componentId)) return true;
+
+    for (const relType of this.componentTypes) {
+      const relDetailed = getDetailedIdType(relType);
+      if (isRelationType(relDetailed) && relDetailed.componentId === componentId) return true;
+    }
+    return false;
+  }
 
   private getWildcardRelations<T>(
     entityId: EntityId,

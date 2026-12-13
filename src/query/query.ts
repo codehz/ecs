@@ -92,12 +92,9 @@ export class Query {
    * Check if entity matches all query requirements (wildcards, specific sparse relations, negatives)
    */
   private entityMatchesQuery(archetype: Archetype, entity: EntityId): boolean {
-    // Check wildcard relations
+    // Presence checks must not allocate wildcard result tuples for every candidate.
     for (const wildcardType of this.wildcardTypes) {
-      const relations = archetype.get(entity, wildcardType);
-      if (!relations || relations.length === 0) {
-        return false;
-      }
+      if (!archetype.hasWildcardRelation(entity, wildcardType)) return false;
     }
 
     // Check positive specific sparse relations
