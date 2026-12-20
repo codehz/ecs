@@ -150,7 +150,7 @@ export class ArchetypeManager {
     }
 
     // Multi-component intersection
-    let result = new Set(smallest);
+    const result = new Set(smallest);
     for (let i = 1; i < sets.length; i++) {
       for (const item of result) {
         if (!sets[i]!.has(item)) result.delete(item);

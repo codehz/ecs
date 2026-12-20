@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 
 import fc from "fast-check";
 
-import { component, relation, EntityIdManager, ENTITY_ID_START, type EntityId } from "../../entity";
+import { component, ENTITY_ID_START, type EntityId, EntityIdManager, relation } from "../../entity";
 import { World } from "../../world/world";
 import { pbtAssertOptions } from "./config";
 

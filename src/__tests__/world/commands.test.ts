@@ -3,13 +3,13 @@ import { describe, expect, it } from "bun:test";
 import { Archetype } from "../../archetype/archetype";
 import { SparseStoreImpl } from "../../archetype/store";
 import { ComponentChangeset } from "../../commands/changeset";
-import { component, createEntityId, relation, type ComponentId, type EntityId } from "../../entity";
+import { component, type ComponentId, createEntityId, type EntityId, relation } from "../../entity";
 import {
   applyChangeset,
   areComponentTypesEqual,
+  type CommandProcessorContext,
   filterRegularComponentTypes,
   maybeRemoveWildcardMarker,
-  type CommandProcessorContext,
 } from "../../world/commands";
 import { World } from "../../world/world";
 

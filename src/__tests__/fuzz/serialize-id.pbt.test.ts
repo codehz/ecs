@@ -3,14 +3,14 @@ import { describe, expect, it } from "bun:test";
 import fc from "fast-check";
 
 import {
-  COMPONENT_ID_MAX,
-  ENTITY_ID_START,
   component,
+  COMPONENT_ID_MAX,
+  type ComponentId,
   createComponentId,
   createEntityId,
-  relation,
-  type ComponentId,
+  ENTITY_ID_START,
   type EntityId,
+  relation,
 } from "../../entity";
 import {
   decodeSerializedId,

@@ -9,7 +9,7 @@ import {
   isWildcardRelationId,
 } from "../entity";
 import type { SerializedComponent, SerializedEntity, SerializedEntityId } from "../storage/serialization";
-import { isOptionalEntityId, type ComponentTuple, type ComponentType, type LifecycleHookEntry } from "../types";
+import { type ComponentTuple, type ComponentType, isOptionalEntityId, type LifecycleHookEntry } from "../types";
 import { getOrCompute } from "../utils/utils";
 import { buildCacheKey, buildSingleComponent, getWildcardRelationDataSource, isRelationType } from "./helpers";
 import type { SparseStore } from "./store";

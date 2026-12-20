@@ -4,11 +4,13 @@ import fc from "fast-check";
 
 import {
   COMPONENT_ID_MAX,
-  ENTITY_ID_START,
+  type ComponentId,
   createComponentId,
   createEntityId,
   decodeRelationId,
   decodeRelationRaw,
+  ENTITY_ID_START,
+  type EntityId,
   getComponentIdFromRelationId,
   getDetailedIdType,
   getIdType,
@@ -21,8 +23,6 @@ import {
   isRelationId,
   isWildcardRelationId,
   relation,
-  type ComponentId,
-  type EntityId,
 } from "../../entity";
 import { pbtAssertOptions } from "./config";
 

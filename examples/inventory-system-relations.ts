@@ -1,4 +1,4 @@
-import { World, component, relation, type EntityId, type Query } from "../src";
+import { component, type EntityId, type Query, relation, World } from "../src";
 
 type ItemName = { name: string };
 type Stackable = { count: number; maxCount: number };

@@ -1,4 +1,4 @@
-import { World, component } from "../../index";
+import { component, World } from "../../index";
 
 // Define component types
 type Position = { x: number; y: number };

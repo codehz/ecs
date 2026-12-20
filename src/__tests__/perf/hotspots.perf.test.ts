@@ -1,6 +1,6 @@
 import { describe, it } from "bun:test";
 
-import { component, relation, type EntityId } from "../../entity";
+import { component, type EntityId, relation } from "../../entity";
 import { World } from "../../world/world";
 
 const ENTITY_COUNT = 8_000;

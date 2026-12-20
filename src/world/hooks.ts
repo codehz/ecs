@@ -1,14 +1,14 @@
 import type { Archetype } from "../archetype/archetype";
 import {
+  type EntityId,
   getComponentIdFromRelationId,
   getTargetIdFromRelationId,
   isWildcardRelationId,
-  type EntityId,
 } from "../entity";
 import type { QueryFilter } from "../query/filter";
 import {
-  isOptionalEntityId,
   type ComponentType,
+  isOptionalEntityId,
   type LifecycleCallback,
   type LifecycleHook,
   type LifecycleHookEntry,

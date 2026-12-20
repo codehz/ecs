@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { component, relation, type EntityId } from "../../entity";
+import { component, type EntityId, relation } from "../../entity";
 import type { EntityView } from "../../query/entity-view";
 import { World } from "../../world/world";
 

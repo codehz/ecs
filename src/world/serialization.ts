@@ -1,7 +1,7 @@
-import { MISSING_COMPONENT, type Archetype } from "../archetype/archetype";
+import { type Archetype, MISSING_COMPONENT } from "../archetype/archetype";
 import type { ComponentEntityStore } from "../component/entity-store";
 import { shouldSkipSerialize } from "../component/registry";
-import { getDetailedIdType, type EntityId, type EntityIdManager } from "../entity";
+import { type EntityId, type EntityIdManager, getDetailedIdType } from "../entity";
 import {
   decodeSerializedId,
   encodeEntityIdCached,
@@ -10,7 +10,7 @@ import {
   type SerializedEntityId,
   type SerializedWorld,
 } from "../storage/serialization";
-import { trackEntityReference, type EntityReferencesMap } from "./references";
+import { type EntityReferencesMap, trackEntityReference } from "./references";
 
 /** Options for {@link serializeWorld}. */
 export interface SerializeWorldOptions {

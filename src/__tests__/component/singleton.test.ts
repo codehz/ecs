@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 
 import { ComponentEntityStore } from "../../component/entity-store";
-import { component, createEntityId, relation, type EntityId } from "../../entity";
+import { component, createEntityId, type EntityId, relation } from "../../entity";
 import { World } from "../../world/world";
 
 function expectType<T>(_value: T): void {}

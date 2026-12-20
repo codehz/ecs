@@ -24,7 +24,7 @@ bun install
 ### 基本示例
 
 ```typescript
-import { World, component } from "@codehz/ecs";
+import { component, World } from "@codehz/ecs";
 
 // 定义组件类型
 type Position = { x: number; y: number };
@@ -143,7 +143,7 @@ world.hook(
 ### 关系组件
 
 ```typescript
-import { World, component, relation } from "@codehz/ecs";
+import { component, relation, World } from "@codehz/ecs";
 
 const ChildOf = component<void>({ exclusive: true });
 const world = new World();
@@ -165,7 +165,7 @@ console.log(world.has(child, relation(ChildOf, parent2))); // true
 ### 通配符关系钩子
 
 ```typescript
-import { World, component, relation } from "@codehz/ecs";
+import { component, relation, World } from "@codehz/ecs";
 const Position = component<Position>();
 
 const world = new World();
@@ -417,8 +417,8 @@ bun add @codehz/pipeline
 ```
 
 ```typescript
+import { component, World } from "@codehz/ecs";
 import { pipeline } from "@codehz/pipeline";
-import { World, component } from "@codehz/ecs";
 
 const world = new World();
 const movementQuery = world.createQuery([Position, Velocity]);
@@ -490,7 +490,9 @@ scripts/
 ```bash
 bun install
 bun test                    # 运行测试
-bunx tsc --noEmit           # 类型检查
+bun lint                    # 代码检查
+bun fmt                     # 格式化
+bun check                   # 类型检查
 bun run examples/simple.ts       # 运行示例
 bun run examples/parent-child-hierarchy.ts
 bun run scripts/build.ts    # 构建

@@ -1,0 +1,29 @@
+[fmt]
+printWidth = 120
+sortPackageJson = false
+sortImports = true
+ignorePatterns = ["dist/**", "build/**", "node_modules/**", "bun.lock"]
+
+[lint]
+typeAware = false
+ignorePatterns = ["dist/**", "build/**", "node_modules/**"]
+
+[lint.globals]
+Bun = "readonly"
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"no-unused-vars" = ["warn", { argsIgnorePattern = "^_", varsIgnorePattern = "^_" }]
+"typescript/no-unused-vars" = ["warn", { argsIgnorePattern = "^_", varsIgnorePattern = "^_" }]
+"typescript/consistent-type-imports" = "error"
+"typescript/no-explicit-any" = "off"
+"typescript/explicit-module-boundary-types" = "off"
+"unicorn/no-new-array" = "off"
+"unicorn/no-useless-spread" = "off"
+
+[[lint.overrides]]
+files = ["**/*.test.ts", "**/*.spec.ts", "**/*.perf.test.ts"]
+globals = { describe = "readonly", it = "readonly", test = "readonly", expect = "readonly", beforeAll = "readonly", afterAll = "readonly", beforeEach = "readonly", afterEach = "readonly" }
+rules = { "no-constant-condition" = "off", "no-unused-expressions" = "off", "typescript/no-non-null-assertion" = "off", "typescript/no-explicit-any" = "off" }

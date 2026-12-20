@@ -13,7 +13,7 @@ import {
   matchesRelationComponentId,
 } from "../../archetype/helpers";
 import { SparseStoreImpl } from "../../archetype/store";
-import { component, createEntityId, relation, type EntityId } from "../../entity";
+import { component, createEntityId, type EntityId, relation } from "../../entity";
 
 describe("Archetype", () => {
   type Position = { x: number; y: number };
@@ -225,7 +225,7 @@ describe("Archetype", () => {
     );
 
     // First call - should compute and cache
-    let results1: [EntityId<any>, any][][] = [];
+    const results1: [EntityId<any>, any][][] = [];
     archetype.forEachWithComponents([wildcardPositionRelation], (_entity, relations) => {
       results1.push(relations);
     });
@@ -235,7 +235,7 @@ describe("Archetype", () => {
     ]);
 
     // Second call - should use cache
-    let results2: [EntityId<any>, any][][] = [];
+    const results2: [EntityId<any>, any][][] = [];
     archetype.forEachWithComponents([wildcardPositionRelation], (_entity, relations) => {
       results2.push(relations);
     });
@@ -248,7 +248,7 @@ describe("Archetype", () => {
     (archetype as any).set(entity1, relation1, { distance: 100 });
 
     // Third call - should still use cache (data is computed dynamically)
-    let results3: [EntityId<any>, any][][] = [];
+    const results3: [EntityId<any>, any][][] = [];
     archetype.forEachWithComponents([wildcardPositionRelation], (_entity, relations) => {
       results3.push(relations);
     });

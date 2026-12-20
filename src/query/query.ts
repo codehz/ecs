@@ -4,7 +4,7 @@ import type { EntityId, WildcardRelationId } from "../entity";
 import { getDetailedIdType, isSparseComponent, isWildcardRelationId } from "../entity";
 import type { ComponentTuple, ComponentType } from "../types";
 import type { World } from "../world/world";
-import { EntityViewImpl, type EntityView } from "./entity-view";
+import { type EntityView, EntityViewImpl } from "./entity-view";
 import { matchesComponentTypes, matchesFilter, type QueryFilter } from "./filter";
 import type { QueryRegistry } from "./registry";
 

@@ -3,14 +3,14 @@ import type { SparseStore } from "../archetype/store";
 import type { Command } from "../commands/buffer";
 import type { ComponentChangeset } from "../commands/changeset";
 import {
+  type ComponentId,
+  type EntityId,
   getComponentIdFromRelationId,
   getComponentMerge,
   isSparseComponent,
   isSparseRelation,
   isWildcardRelationId,
   relation,
-  type ComponentId,
-  type EntityId,
 } from "../entity";
 
 // Re-export signature helpers from archetype domain for existing importers.

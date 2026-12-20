@@ -1,6 +1,6 @@
 import { pipeline } from "@codehz/pipeline";
 
-import { World, component, type Query } from "../src";
+import { component, type Query, World } from "../src";
 
 // Define component types
 type Position = { x: number; y: number };

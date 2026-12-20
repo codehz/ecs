@@ -1,12 +1,12 @@
 import { hasWildcardRelation } from "../archetype/helpers";
 import type { Command } from "../commands/buffer";
 import {
+  type ComponentId,
+  type EntityId,
   getComponentIdFromRelationId,
   getComponentMerge,
   getDetailedIdType,
   isWildcardRelationId,
-  type ComponentId,
-  type EntityId,
   type WildcardRelationId,
 } from "../entity";
 

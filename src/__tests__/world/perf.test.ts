@@ -8,9 +8,9 @@ describe("World Performance", () => {
     const world = new World();
 
     // Create multiple component types
-    const component1 = component<{}>();
-    const component2 = component<{}>();
-    const component3 = component<{}>();
+    const component1 = component<object>();
+    const component2 = component<object>();
+    const component3 = component<object>();
 
     // Create entities with different component combinations
     const startTime = performance.now();

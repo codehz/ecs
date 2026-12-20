@@ -37,7 +37,9 @@ Do **not** reintroduce algorithm bodies (destroy BFS, hierarchy DFS, has/get dis
 
 - Install: `bun install`
 - Test: `bun test` (`src/__tests__/**/*.test.ts`, performance with `*.perf.test.ts`)
-- Type check: `bunx tsc --noEmit`
+- Lint: `bun lint`
+- Format: `bun fmt` (`bun fmt --check` to check)
+- Type check: `bun check`
 - Example: `bun run examples/simple.ts`
 - Build: `bun run scripts/build.ts`
 

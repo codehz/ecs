@@ -1,4 +1,4 @@
-import { getTargetIdFromRelationId, isEntityId, isEntityRelation, type EntityId } from "../entity";
+import { type EntityId, getTargetIdFromRelationId, isEntityId, isEntityRelation } from "../entity";
 import { MultiMap } from "../utils/multi-map";
 
 /**

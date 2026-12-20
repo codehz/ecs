@@ -33,8 +33,6 @@
     "fast-check": "^4.9.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
-    "oxfmt": "^0.62.0",
-    "oxlint": "^1.77.0",
     "tsdown": "^0.22.14"
   },
   "repository": {
@@ -45,21 +43,22 @@
     "demo": "bun run examples/simple.ts",
     "release": "bun run scripts/build.ts",
     "prepare": "husky",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "check": "bun check"
   },
   "peerDependencies": {
     "typescript": "^6 || ^7"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
-      "oxfmt",
-      "oxlint --fix"
+      "bun fmt",
+      "bun lint --fix"
     ],
     "*.{json,md,yml,yaml}": [
-      "oxfmt"
+      "bun fmt"
     ]
   },
   "perry": {

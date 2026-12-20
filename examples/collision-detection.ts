@@ -1,6 +1,6 @@
 import { pipeline } from "@codehz/pipeline";
 
-import { World, component, type EntityId, type Query } from "../src";
+import { component, type EntityId, type Query, World } from "../src";
 
 // =============================================================================
 // Component Types

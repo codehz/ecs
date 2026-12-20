@@ -1,4 +1,4 @@
-import { MISSING_COMPONENT, type Archetype } from "../archetype/archetype";
+import { type Archetype, MISSING_COMPONENT } from "../archetype/archetype";
 import type { EntityId, WildcardRelationId } from "../entity";
 import { isSparseRelation, isWildcardRelationId } from "../entity";
 

@@ -1,10 +1,10 @@
 import type { Archetype } from "../archetype/archetype";
 import type { ComponentEntityStore } from "../component/entity-store";
-import type { ComponentId, EntityId, WildcardRelationId, EntityIdManager } from "../entity";
+import type { ComponentId, EntityId, EntityIdManager, WildcardRelationId } from "../entity";
 import { getComponentIdFromRelationId, isCascadeDeleteRelation, relation } from "../entity";
 import { triggerRemoveHooksForEntityDeletion } from "./hooks";
 import { assertEntityExists } from "./operations";
-import { getEntityReferences, untrackOutgoingReferences, type EntityReferencesMap } from "./references";
+import { type EntityReferencesMap, getEntityReferences, untrackOutgoingReferences } from "./references";
 
 /**
  * Narrow dependencies for RelationsRuntime (destroy + reverse refs + hierarchy).

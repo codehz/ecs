@@ -2,7 +2,7 @@ import type { Archetype } from "../archetype/archetype";
 import type { SparseStore } from "../archetype/store";
 import type { ComponentEntityStore } from "../component/entity-store";
 import type { ComponentId, EntityId, WildcardRelationId } from "../entity";
-import { RELATION_SHIFT, getComponentIdFromRelationId, isSparseRelation, isWildcardRelationId } from "../entity";
+import { getComponentIdFromRelationId, isSparseRelation, isWildcardRelationId, RELATION_SHIFT } from "../entity";
 
 /**
  * Core entity/component read path: dual storage dispatch for

@@ -9,7 +9,7 @@ import {
   isSparseRelation,
   isSparseWildcard,
 } from "../entity";
-import { isOptionalEntityId, type ComponentType } from "../types";
+import { type ComponentType, isOptionalEntityId } from "../types";
 import { MISSING_COMPONENT } from "./archetype";
 import type { SparseStore } from "./store";
 

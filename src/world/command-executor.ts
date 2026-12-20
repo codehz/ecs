@@ -4,25 +4,25 @@ import type { Command } from "../commands/buffer";
 import { ComponentChangeset } from "../commands/changeset";
 import type { ComponentEntityStore } from "../component/entity-store";
 import {
+  type EntityId,
   getComponentIdFromRelationId,
   getComponentMerge,
   getTargetIdFromRelationId,
   isEntityRelation,
   isExclusiveComponent,
   isSparseRelation,
-  type EntityId,
 } from "../entity";
 import type { LifecycleHookEntry } from "../types";
 import {
   applyChangeset,
+  type CommandProcessorContext,
   maybeRemoveWildcardMarker,
   processCommands,
   removeMatchingRelations,
-  type CommandProcessorContext,
 } from "./commands";
 import type { triggerLifecycleHooks } from "./hooks";
 import { type HooksContext } from "./hooks";
-import { trackEntityReference, untrackEntityReference, type EntityReferencesMap } from "./references";
+import { type EntityReferencesMap, trackEntityReference, untrackEntityReference } from "./references";
 
 /**
  * Dependencies provided by World to the CommandExecutor.

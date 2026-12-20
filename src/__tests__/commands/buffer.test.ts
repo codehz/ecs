@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { CommandBuffer, type Command } from "../../commands/buffer";
+import { type Command, CommandBuffer } from "../../commands/buffer";
 import type { EntityId } from "../../entity";
 
 describe("CommandBuffer", () => {
@@ -107,7 +107,6 @@ describe("CommandBuffer", () => {
   it("should execute commands added during execution until queue is empty", () => {
     const executedCommands: { entityId: EntityId; commands: Command[] }[] = [];
 
-    let bufferRef: CommandBuffer;
     const mockExecutor = (entityId: EntityId, commands: Command[]) => {
       executedCommands.push({ entityId, commands });
 
@@ -120,7 +119,7 @@ describe("CommandBuffer", () => {
     };
 
     const buffer = new CommandBuffer(mockExecutor);
-    bufferRef = buffer;
+    const bufferRef = buffer;
 
     const entity1 = 1 as EntityId;
     const entity2 = 2 as EntityId;
@@ -168,7 +167,6 @@ describe("CommandBuffer", () => {
   it("should throw error on infinite loop detection", () => {
     const executedCommands: { entityId: EntityId; commands: Command[] }[] = [];
 
-    let bufferRef: CommandBuffer;
     const mockExecutor = (entityId: EntityId, commands: Command[]) => {
       executedCommands.push({ entityId, commands });
 
@@ -179,7 +177,7 @@ describe("CommandBuffer", () => {
     };
 
     const buffer = new CommandBuffer(mockExecutor);
-    bufferRef = buffer;
+    const bufferRef = buffer;
 
     const entity = 1 as EntityId;
     const componentType = 100 as EntityId<any>;

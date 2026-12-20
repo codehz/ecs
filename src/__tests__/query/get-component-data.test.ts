@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { component, relation, type EntityId } from "../../entity";
+import { component, type EntityId, relation } from "../../entity";
 import { World } from "../../world/world";
 
 /** Relations are column-ordered, which is not part of the contract: compare sorted. */

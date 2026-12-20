@@ -1,6 +1,6 @@
 import { pipeline } from "@codehz/pipeline";
 
-import { World, component, relation, type Query } from "../src";
+import { component, type Query, relation, World } from "../src";
 
 // Define component types
 type Transform = { x: number; y: number; rotation: number; scale: number };

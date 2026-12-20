@@ -5,7 +5,7 @@ import { ComponentEntityStore } from "../component/entity-store";
 import { normalizeComponentTypes } from "../component/type-utils";
 import type { ComponentId, EntityId, WildcardRelationId } from "../entity";
 import { EntityIdManager } from "../entity";
-import { serializeQueryFilter, type QueryFilter } from "../query/filter";
+import { type QueryFilter, serializeQueryFilter } from "../query/filter";
 import type { Query } from "../query/query";
 import { QueryRegistry } from "../query/registry";
 import type { SerializedWorld } from "../storage/serialization";
@@ -24,10 +24,10 @@ import { CommandExecutor, type CommandExecutorContext } from "./command-executor
 import { DebugStatsManager } from "./debug-stats";
 import { EntityAccess } from "./entity-access";
 import {
+  type HooksContext,
   registerLifecycleHook,
   triggerLifecycleHooks,
   triggerRemoveHooksForEntityDeletion,
-  type HooksContext,
 } from "./hooks";
 import {
   assertEntityExists,

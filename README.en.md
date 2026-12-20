@@ -24,7 +24,7 @@ bun install
 ### Basic Example
 
 ```typescript
-import { World, component } from "@codehz/ecs";
+import { component, World } from "@codehz/ecs";
 
 // Define component types
 type Position = { x: number; y: number };
@@ -143,7 +143,7 @@ world.hook(
 ### Relation Components
 
 ```typescript
-import { World, component, relation } from "@codehz/ecs";
+import { component, relation, World } from "@codehz/ecs";
 
 const ChildOf = component<void>({ exclusive: true });
 const world = new World();
@@ -165,7 +165,7 @@ console.log(world.has(child, relation(ChildOf, parent2))); // true
 ### Wildcard Relation Hooks
 
 ```typescript
-import { World, component, relation } from "@codehz/ecs";
+import { component, relation, World } from "@codehz/ecs";
 const Position = component<Position>();
 
 const world = new World();
@@ -403,8 +403,8 @@ bun add @codehz/pipeline
 ```
 
 ```typescript
+import { component, World } from "@codehz/ecs";
 import { pipeline } from "@codehz/pipeline";
-import { World, component } from "@codehz/ecs";
 
 const world = new World();
 const movementQuery = world.createQuery([Position, Velocity]);
@@ -476,7 +476,9 @@ scripts/
 ```bash
 bun install
 bun test                    # Run tests
-bunx tsc --noEmit           # Type check
+bun lint                    # Lint
+bun fmt                     # Format
+bun check                   # Type check
 bun run examples/simple.ts       # Run example
 bun run examples/parent-child-hierarchy.ts
 bun run scripts/build.ts    # Build
