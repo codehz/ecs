@@ -30,9 +30,10 @@
   "devDependencies": {
     "@codehz/pipeline": "^0.4.4",
     "@types/bun": "^1.5.0",
-    "fast-check": "^4.9.0",
+    "fast-check": "^4.11.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0"
+    "lint-staged": "^17.7.0",
+    "typescript": "^7.1.2"
   },
   "repository": {
     "url": "https://github.com/codehz/ecs"
