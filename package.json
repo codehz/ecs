@@ -13,8 +13,8 @@
       "perry": "./src/index.ts"
     },
     "./testing": {
-      "types": "./dist/testing.d.mts",
-      "import": "./dist/testing.mjs",
+      "types": "./dist/testing/index.d.mts",
+      "import": "./dist/testing/index.mjs",
       "perry": "./src/testing/index.ts"
     }
   },
@@ -29,11 +29,10 @@
   ],
   "devDependencies": {
     "@codehz/pipeline": "^0.4.4",
-    "@types/bun": "1.3.14",
+    "@types/bun": "^1.5.0",
     "fast-check": "^4.9.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0",
-    "tsdown": "^0.22.14"
+    "lint-staged": "^17.3.0"
   },
   "repository": {
     "url": "https://github.com/codehz/ecs"
