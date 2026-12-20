@@ -5,7 +5,6 @@ import fc from "fast-check";
 import {
   component,
   COMPONENT_ID_MAX,
-  type ComponentId,
   createComponentId,
   createEntityId,
   ENTITY_ID_START,
@@ -105,8 +104,8 @@ describe("PBT: serialize ID codec", () => {
   });
 
   it("named component string form decodes to the registered id", () => {
-    const encodedA = encodeEntityId(NamedA as ComponentId);
-    const encodedB = encodeEntityId(NamedB as ComponentId);
+    const encodedA = encodeEntityId(NamedA);
+    const encodedB = encodeEntityId(NamedB);
     expect(typeof encodedA === "string" || typeof encodedA === "number").toBe(true);
     expect(decodeSerializedId(encodedA)).toBe(NamedA);
     expect(decodeSerializedId(encodedB)).toBe(NamedB);

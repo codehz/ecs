@@ -166,7 +166,7 @@ describe("Query", () => {
       (q as any)._disposeInternal();
 
       // cover disposed getter (line ~310)
-      void (q as any).disposed;
+      (q as any).disposed;
 
       // cover Symbol.dispose method
       (q as any)[Symbol.dispose]();

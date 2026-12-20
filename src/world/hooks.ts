@@ -32,7 +32,7 @@ function invokeHook(
   debugHookExecutionCounter.value++;
 
   if (entry.callback) {
-    entry.callback(event as any, entityId, ...components);
+    entry.callback(event, entityId, ...components);
     return;
   }
   const hook = entry.hook;
@@ -240,7 +240,7 @@ export function collectMultiHookComponents(
   return componentTypes.map((ct) => {
     if (isOptionalEntityId(ct)) return ctx.getOptional(entityId, ct.optional);
 
-    const compId = ct as EntityId<any>;
+    const compId = ct;
     if (isWildcardRelationId(compId)) return ctx.get(entityId, compId);
 
     // Archetype matching is coarser than the requirement for sparse relations: the
@@ -322,7 +322,7 @@ function collectMultiHookComponentsWithRemoved(
       return match ? { value: match[1] } : ctx.getOptional(entityId, optionalId);
     }
 
-    const compId = ct as EntityId<any>;
+    const compId = ct;
 
     if (isWildcardRelationId(compId)) {
       return reconstructWildcardWithRemoved(ctx, entityId, compId, removedComponents);
@@ -358,7 +358,7 @@ function collectComponentsFromRemoved(
       return match ? { value: match[1] } : undefined;
     }
 
-    const compId = ct as EntityId<any>;
+    const compId = ct;
 
     if (isWildcardRelationId(compId)) {
       return collectWildcardFromRemoved(compId, removedComponents);
@@ -413,13 +413,13 @@ export function registerLifecycleHook(
   filter?: QueryFilter,
 ): () => void {
   const isCallback = typeof hook === "function";
-  const callback = isCallback ? (hook as LifecycleCallback<any>) : undefined;
+  const callback = isCallback ? hook : undefined;
 
   const requiredComponents: EntityId<any>[] = [];
   const optionalComponents: EntityId<any>[] = [];
   for (const ct of componentTypes) {
     if (!isOptionalEntityId(ct)) {
-      requiredComponents.push(ct as EntityId<any>);
+      requiredComponents.push(ct);
     } else {
       optionalComponents.push(ct.optional);
     }
@@ -434,7 +434,7 @@ export function registerLifecycleHook(
     requiredComponents,
     optionalComponents,
     filter: filter || {},
-    hook: isCallback ? ({} as LifecycleHook<any>) : (hook as LifecycleHook<any>),
+    hook: isCallback ? ({} as LifecycleHook<any>) : hook,
     callback,
     matchedArchetypes: new Set(),
   };
@@ -449,7 +449,7 @@ export function registerLifecycleHook(
     }
   }
 
-  const shouldFireInit = isCallback || (hook as LifecycleHook<any>).on_init !== undefined;
+  const shouldFireInit = isCallback || hook.on_init !== undefined;
   if (shouldFireInit) {
     for (const archetype of matchedArchetypes) {
       for (const entityId of archetype.getEntities()) {
@@ -457,7 +457,7 @@ export function registerLifecycleHook(
         if (isCallback) {
           (callback as LifecycleCallback<any>)("init", entityId, ...components);
         } else {
-          (hook as LifecycleHook<any>).on_init!(entityId, ...components);
+          hook.on_init!(entityId, ...components);
         }
       }
     }

@@ -3,7 +3,7 @@ import { describe, expect, it } from "bun:test";
 import { Archetype } from "../../archetype/archetype";
 import { SparseStoreImpl } from "../../archetype/store";
 import { ComponentChangeset } from "../../commands/changeset";
-import { component, type ComponentId, createEntityId, type EntityId, relation } from "../../entity";
+import { component, createEntityId, type EntityId, relation } from "../../entity";
 import {
   applyChangeset,
   areComponentTypesEqual,
@@ -90,7 +90,7 @@ describe("world/commands internal coverage", () => {
       changeset.delete(r1);
 
       // Call the function under test (simulates what processDeleteCommand does for non-wildcard delete)
-      maybeRemoveWildcardMarker(entity, arch, r1, Tag as unknown as ComponentId<any>, changeset);
+      maybeRemoveWildcardMarker(entity, arch, r1, Tag, changeset);
 
       // Marker must NOT have been scheduled for removal
       expect(changeset.removes.has(wild)).toBe(false);
@@ -119,7 +119,7 @@ describe("world/commands internal coverage", () => {
       const changeset = new ComponentChangeset();
       changeset.delete(r1);
 
-      maybeRemoveWildcardMarker(entity, arch, r1, Tag as unknown as ComponentId<any>, changeset);
+      maybeRemoveWildcardMarker(entity, arch, r1, Tag, changeset);
 
       expect(changeset.removes.has(wild)).toBe(false);
     });
@@ -143,7 +143,7 @@ describe("world/commands internal coverage", () => {
       changeset.delete(r1);
       changeset.set(r2, undefined); // ExclusiveTag is a void/tag dontFragment component
 
-      maybeRemoveWildcardMarker(entity, arch, r1, ExclusiveTag as unknown as ComponentId<any>, changeset);
+      maybeRemoveWildcardMarker(entity, arch, r1, ExclusiveTag, changeset);
 
       // Because a replacement add is present, marker must be kept
       expect(changeset.removes.has(wild)).toBe(false);

@@ -174,7 +174,7 @@ export class ArchetypeManager {
     let entityId: EntityId | undefined;
 
     if (detailedType.type === "entity") {
-      entityId = componentType as EntityId;
+      entityId = componentType;
     } else if (detailedType.type === "entity-relation") {
       entityId = detailedType.targetId;
     }

@@ -33,7 +33,7 @@
  * ```
  */
 
-import type { ComponentId, EntityId, WildcardRelationId } from "../entity";
+import type { ComponentId, EntityId } from "../entity";
 import { isWildcardRelationId, relation } from "../entity";
 import type { Query } from "../query/query";
 import { World } from "../world/world";
@@ -76,8 +76,8 @@ export interface SnapshotDiff {
   componentChanges: Array<{
     entity: EntityId;
     componentId: EntityId<any>;
-    before: unknown | undefined;
-    after: unknown | undefined;
+    before: unknown;
+    after: unknown;
     changeType: "added" | "removed" | "modified";
   }>;
 }
@@ -454,7 +454,7 @@ export const Snapshot = {
         if (isWildcardRelationId(componentId)) {
           // For wildcard relations, capture all relation instances
           try {
-            const relations = world.get(entity, componentId as WildcardRelationId<any>);
+            const relations = world.get(entity, componentId);
             if (relations && relations.length > 0) {
               components.set(componentId, deepClone(relations));
             }

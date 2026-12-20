@@ -47,6 +47,6 @@ export class SingletonHandle<T = void> {
   }
 
   set(...args: T extends void ? [] : [value: NoInfer<T>]): void {
-    this.ops.set(args[0] as T | undefined);
+    this.ops.set(args[0]);
   }
 }

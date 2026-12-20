@@ -256,12 +256,12 @@ describe("World - Singleton Component", () => {
     expect(store.hasWildcard(createEntityId(9999), GlobalConfigId as any)).toBe(false); // no data
 
     // getWildcard
-    const w1 = store.getWildcard(compE, wildcard as any);
+    const w1 = store.getWildcard(compE, wildcard);
     expect(w1.length).toBe(2);
 
     // wildcard delete via executeCommands
     store.executeCommands(compE, [{ type: "delete", componentType: wildcard } as any]);
-    const afterDel = store.getWildcard(compE, wildcard as any);
+    const afterDel = store.getWildcard(compE, wildcard);
     expect(afterDel.length).toBe(0);
 
     // also test get on non exist throws

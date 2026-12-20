@@ -213,7 +213,7 @@ describe("Wildcard relation edge cases", () => {
 
     const results = world.get(entity, relation(Likes, "*"));
     expect(results).toHaveLength(2);
-    expect(results.map(([target]) => target).sort()).toEqual([a, b].sort());
+    expect(results.map(([target]) => target).sort((x, y) => x - y)).toEqual([a, b].sort((x, y) => x - y));
     expect(results.every(([, data]) => data === undefined)).toBe(true);
   });
 

@@ -232,8 +232,7 @@ describe("Serialization performance (post-optimization baseline)", () => {
 
     const deserializeAvg = benchmark(`deserialize ${entityCount} entities (dense relations)`, warmup, measured, () => {
       if (!snapshot) snapshot = world.serialize();
-      const w = new World(snapshot);
-      void w;
+      new World(snapshot);
     });
 
     // Very loose bounds — this scenario is intentionally expensive

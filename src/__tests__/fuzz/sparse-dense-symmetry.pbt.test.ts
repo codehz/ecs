@@ -123,14 +123,17 @@ function assertTopology(world: World, slots: (EntityId | null)[], Rel: Component
   for (let p = 0; p < slots.length; p++) {
     const parentId = slots[p];
     if (parentId == null || !world.exists(parentId)) continue;
-    const kids = world.getChildren(parentId, Rel).slice().sort();
+    const kids = world
+      .getChildren(parentId, Rel)
+      .slice()
+      .sort((a, b) => a - b);
     const expected: EntityId[] = [];
     for (let c = 0; c < slots.length; c++) {
       const child = slots[c];
       if (child == null || !world.exists(child)) continue;
       if (world.getParent(child, Rel) === parentId) expected.push(child);
     }
-    expect(kids).toEqual(expected.sort());
+    expect(kids).toEqual(expected.sort((a, b) => a - b));
   }
 }
 

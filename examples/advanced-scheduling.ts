@@ -65,21 +65,9 @@ function main() {
   console.log("========================================================");
 
   // Create some entities
-  const entity1 = world
-    .spawn()
-    .with(Position, { x: 0, y: 0 })
-    .with(Velocity, { x: 2, y: 1 })
-    .with(Health, { value: 100 })
-    .build();
-  void entity1;
+  world.spawn().with(Position, { x: 0, y: 0 }).with(Velocity, { x: 2, y: 1 }).with(Health, { value: 100 }).build();
 
-  const entity2 = world
-    .spawn()
-    .with(Position, { x: 5, y: 3 })
-    .with(Velocity, { x: -1, y: 0.5 })
-    .with(Health, { value: 80 })
-    .build();
-  void entity2;
+  world.spawn().with(Position, { x: 5, y: 3 }).with(Velocity, { x: -1, y: 0.5 }).with(Health, { value: 80 }).build();
 
   // Execute initial sync
   world.sync();

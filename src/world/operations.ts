@@ -49,7 +49,7 @@ export function assertSetComponentTypeValid(componentType: EntityId): void {
  */
 export function resolveSetOperation(
   entityId: EntityId | ComponentId,
-  componentTypeOrComponent?: EntityId | any,
+  componentTypeOrComponent?: any,
   maybeComponent?: any,
   argCount = 3,
   exists: (id: EntityId) => boolean = () => true, // default permissive for tests / internal

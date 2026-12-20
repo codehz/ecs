@@ -214,7 +214,7 @@ function assertMatchesWorld(world: World, entities: EntityId[], state: ShadowEnt
       expect(world.countRelations(e, ExclusiveSparse)).toBe(0);
     } else {
       expect(sparseTargets).toEqual([entities[sparseParent]!]);
-      expect(world.getParent(e, ExclusiveSparse)).toBe(entities[sparseParent]!);
+      expect(world.getParent(e, ExclusiveSparse)).toBe(entities[sparseParent]);
       expect(world.has(e, relation(ExclusiveSparse, entities[sparseParent]!))).toBe(true);
     }
 
@@ -223,7 +223,7 @@ function assertMatchesWorld(world: World, entities: EntityId[], state: ShadowEnt
       expect(world.countRelations(e, ExclusiveDense)).toBe(0);
     } else {
       expect(denseTargets).toEqual([entities[denseParent]!]);
-      expect(world.getParent(e, ExclusiveDense)).toBe(entities[denseParent]!);
+      expect(world.getParent(e, ExclusiveDense)).toBe(entities[denseParent]);
       expect(world.has(e, relation(ExclusiveDense, entities[denseParent]!))).toBe(true);
     }
   }
@@ -235,13 +235,13 @@ function assertMatchesWorld(world: World, entities: EntityId[], state: ShadowEnt
     const expectedSparseChildren = state
       .map((s, i) => (s.alive && s.sparseParent === p ? entities[i]! : undefined))
       .filter((x): x is EntityId => x !== undefined)
-      .sort();
+      .sort((a, b) => a - b);
     const expectedDenseChildren = state
       .map((s, i) => (s.alive && s.denseParent === p ? entities[i]! : undefined))
       .filter((x): x is EntityId => x !== undefined)
-      .sort();
-    expect([...world.getChildren(parent, ExclusiveSparse)].sort()).toEqual(expectedSparseChildren);
-    expect([...world.getChildren(parent, ExclusiveDense)].sort()).toEqual(expectedDenseChildren);
+      .sort((a, b) => a - b);
+    expect([...world.getChildren(parent, ExclusiveSparse)].sort((a, b) => a - b)).toEqual(expectedSparseChildren);
+    expect([...world.getChildren(parent, ExclusiveDense)].sort((a, b) => a - b)).toEqual(expectedDenseChildren);
   }
 }
 

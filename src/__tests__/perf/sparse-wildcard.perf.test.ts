@@ -41,7 +41,7 @@ describe("Sparse + Wildcard Performance", () => {
     const parentCount = 20;
     const parents: EntityId[] = [];
     for (let i = 0; i < parentCount; i++) {
-      parents.push(world.new() as EntityId);
+      parents.push(world.new());
     }
 
     const entityCount = 10_000;

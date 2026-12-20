@@ -155,13 +155,13 @@ const gameLoop = pipeline<{ deltaTime: number }>()
       // Find an enemy in the same cell
       for (const otherEntity of bucket) {
         if (!world.has(otherEntity, Enemy)) continue;
-        if (newlyDead.has(otherEntity as EntityId)) continue; // already dead this frame
+        if (newlyDead.has(otherEntity)) continue; // already dead this frame
 
         // Hit! Mark both projectile and enemy as Dead
         world.set(projectileEntity, Dead);
         world.set(otherEntity, Dead);
-        newlyDead.add(projectileEntity as EntityId);
-        newlyDead.add(otherEntity as EntityId);
+        newlyDead.add(projectileEntity);
+        newlyDead.add(otherEntity);
         console.log(
           `  💥 Hit! Projectile ${projectileEntity} destroyed Enemy ${otherEntity} ` + `in cell (${cx},${cy})`,
         );

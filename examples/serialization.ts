@@ -1,5 +1,10 @@
-import type { EntityId, SerializedWorld } from "../src";
+import type { EntityId, SerializedEntityId, SerializedWorld } from "../src";
 import { component, World } from "../src";
+
+function formatSerializedId(id: SerializedEntityId): string {
+  if (typeof id === "number" || typeof id === "string") return String(id);
+  return `${id.component}(${id.target})`;
+}
 
 // Define component types
 type Position = { x: number; y: number };
@@ -131,7 +136,7 @@ function customEncode(world: World): CustomSaveFormat {
     components: [pos],
   } of results) {
     const entry: CustomSaveFormat["entities"][number] = {
-      id: entity as number,
+      id: entity,
       position: { x: pos.x, y: pos.y },
     };
 
@@ -200,28 +205,25 @@ function main() {
   const world = new World();
 
   // Spawn a player entity
-  const player = world
+  world
     .spawn()
     .with(Position, { x: 0, y: 0 })
     .with(Velocity, { x: 1, y: 0.5 })
     .with(Health, { value: 100, maxValue: 100 })
     .with(Name, { value: "Player" })
     .build();
-  void player;
 
   // Spawn an enemy entity
-  const enemy = world
+  world
     .spawn()
     .with(Position, { x: 50, y: 30 })
     .with(Velocity, { x: -0.5, y: 0.2 })
     .with(Health, { value: 50, maxValue: 50 })
     .with(Name, { value: "Goblin" })
     .build();
-  void enemy;
 
   // Spawn a static prop (no velocity, no health)
-  const prop = world.spawn().with(Position, { x: 100, y: 200 }).with(Name, { value: "TreasureChest" }).build();
-  void prop;
+  world.spawn().with(Position, { x: 100, y: 200 }).with(Name, { value: "TreasureChest" }).build();
 
   // Apply all deferred commands
   world.sync();
@@ -239,10 +241,12 @@ function main() {
   console.log(`  version: ${snapshot.version}`);
   console.log(`  entityManager.nextId: ${snapshot.entityManager.nextId}`);
   console.log(`  entities count: ${snapshot.entities.length}`);
-  console.log("  entity IDs:", snapshot.entities.map((e) => e.id).join(", "));
+  console.log("  entity IDs:", snapshot.entities.map((e) => formatSerializedId(e.id)).join(", "));
   console.log(
     "  components per entity:",
-    snapshot.entities.map((e) => `${e.id}: [${e.components.map((c) => c.type).join(", ")}]`).join(" | "),
+    snapshot.entities
+      .map((e) => `${formatSerializedId(e.id)}: [${e.components.map((c) => formatSerializedId(c.type)).join(", ")}]`)
+      .join(" | "),
   );
 
   // =========================================================================

@@ -40,8 +40,7 @@ function main() {
   const entity1 = world.spawn().with(Position, { x: 0, y: 0 }).with(Velocity, { x: 1, y: 0.5 }).build();
 
   // Create entity 2
-  const entity2 = world.spawn().with(Position, { x: 10, y: 10 }).with(Velocity, { x: -0.5, y: 1 }).build();
-  void entity2;
+  world.spawn().with(Position, { x: 10, y: 10 }).with(Velocity, { x: -0.5, y: 1 }).build();
 
   // Demonstrate Exclusive Relations
   console.log("\nExclusive Relations Demo:");

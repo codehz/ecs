@@ -117,7 +117,7 @@ export class Archetype {
       if (this.componentTypeSet.has(componentType)) continue;
 
       const detailedType = getDetailedIdType(componentType);
-      if (isRelationType(detailedType) && isSparseComponent(detailedType.componentId!)) {
+      if (isRelationType(detailedType) && isSparseComponent(detailedType.componentId)) {
         this.sparseRelations.setValue(entityId, componentType, data);
       }
     }
@@ -441,7 +441,7 @@ export class Archetype {
       if (data === MISSING_COMPONENT) {
         throw new Error(`Component type ${componentType} not found for entity ${entityId}`);
       }
-      return data as T;
+      return data;
     }
 
     if (this.sparseRelations.hasValue(entityId, componentType)) {
@@ -460,7 +460,7 @@ export class Archetype {
     if (this.componentTypeSet.has(componentType)) {
       const data = this.getComponentData(componentType)[index]!;
       if (data === MISSING_COMPONENT) return undefined;
-      return { value: data as T };
+      return { value: data };
     }
 
     if (this.sparseRelations.hasValue(entityId, componentType)) {
@@ -481,7 +481,7 @@ export class Archetype {
     }
 
     const detailedType = getDetailedIdType(componentType);
-    if (isRelationType(detailedType) && isSparseComponent(detailedType.componentId!)) {
+    if (isRelationType(detailedType) && isSparseComponent(detailedType.componentId)) {
       this.sparseRelations.setValue(entityId, componentType, data);
       return;
     }

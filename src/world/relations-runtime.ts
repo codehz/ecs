@@ -120,7 +120,7 @@ export class RelationsRuntime {
   ): [target: EntityId<unknown>, data: T | undefined][] {
     assertEntityExists(entityId, "Entity", this.ctx.exists);
 
-    const wildcard = relation(relationComp, "*") as WildcardRelationId<T>;
+    const wildcard = relation<T>(relationComp, "*");
 
     if (this.ctx.componentEntities.exists(entityId)) {
       return this.ctx.componentEntities.getWildcard(entityId, wildcard);
@@ -164,7 +164,7 @@ export class RelationsRuntime {
 
   getSingleRelationTarget<T = void>(entityId: EntityId, relationComp: ComponentId<T>): EntityId | undefined {
     const targets = this.getRelationTargets(entityId, relationComp);
-    return targets.length > 0 ? (targets[0]![0] as EntityId) : undefined;
+    return targets.length > 0 ? targets[0]![0] : undefined;
   }
 
   getChildren(parent: EntityId, childOf: ComponentId<any>): EntityId[] {

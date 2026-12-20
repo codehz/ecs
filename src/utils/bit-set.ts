@@ -56,13 +56,13 @@ export class BitSet {
 
     if (firstWord === lastWord) {
       const mask = maskFor(loBit, hiBit);
-      this.data[firstWord]! = (this.data[firstWord]! | mask) >>> 0;
+      this.data[firstWord] = (this.data[firstWord]! | mask) >>> 0;
       return;
     }
 
     // first partial word
     const firstMask = maskFor(loBit, 31);
-    this.data[firstWord]! = (this.data[firstWord]! | firstMask) >>> 0;
+    this.data[firstWord] = (this.data[firstWord]! | firstMask) >>> 0;
 
     // middle full words
     for (let w = firstWord + 1; w <= lastWord - 1; w++) {
@@ -71,7 +71,7 @@ export class BitSet {
 
     // last partial word
     const lastMask = maskFor(0, hiBit);
-    this.data[lastWord]! = (this.data[lastWord]! | lastMask) >>> 0;
+    this.data[lastWord] = (this.data[lastWord]! | lastMask) >>> 0;
   }
 
   // check whether any bit in [lo, hi] is zero (i.e. not set)

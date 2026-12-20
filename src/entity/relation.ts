@@ -22,7 +22,7 @@ import {
  */
 export function decodeRelationRaw(id: EntityId<any>): { componentId: number; targetId: number } | null {
   if (id >= 0) return null;
-  const absId = -id;
+  const absId = -(id as number);
   const componentId = Math.floor(absId / RELATION_SHIFT);
   const targetId = absId % RELATION_SHIFT;
   return { componentId, targetId };
@@ -141,7 +141,7 @@ export function getIdType(
   if (isEntityId(id)) return "entity";
 
   if (id < 0) {
-    const decoded = decodeRelationRaw(id as RelationId<any>);
+    const decoded = decodeRelationRaw(id);
     if (decoded === null) return "invalid";
 
     const { componentId: rawComponentId, targetId: rawTargetId } = decoded;
@@ -194,7 +194,7 @@ export function getDetailedIdType(id: EntityId<any>):
   }
 
   if (id < 0) {
-    const decoded = decodeRelationRaw(id as RelationId<any>);
+    const decoded = decodeRelationRaw(id);
     if (decoded === null) {
       return { type: "invalid" };
     }
@@ -244,7 +244,7 @@ export function inspectEntityId(id: EntityId<any>): string {
   }
 
   if (id < 0) {
-    const decoded = decodeRelationRaw(id as RelationId<any>);
+    const decoded = decodeRelationRaw(id);
     if (decoded === null) {
       return `Invalid Relation ID (${id})`;
     }

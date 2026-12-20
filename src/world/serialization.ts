@@ -164,7 +164,7 @@ export function deserializeWorld(ctx: WorldDeserializationContext, snapshot: Ser
       // ensureArchetype itself still normalizes; we only use this string for local memoization.
       const signatureParts: number[] = [];
       for (const compType of componentMap.keys()) {
-        signatureParts.push(compType as number);
+        signatureParts.push(compType);
       }
       signatureParts.sort((a, b) => a - b);
       const signature = signatureParts.join(",");

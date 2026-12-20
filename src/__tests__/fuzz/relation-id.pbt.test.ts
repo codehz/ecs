@@ -43,7 +43,7 @@ describe("PBT: relation ID encode/decode", () => {
         expect(isAnyRelation(id)).toBe(true);
         expect(id).toBeLessThan(0);
 
-        const decoded = decodeRelationId(id as any);
+        const decoded = decodeRelationId(id);
         expect(decoded.componentId).toBe(comp);
 
         if (target === "*") {

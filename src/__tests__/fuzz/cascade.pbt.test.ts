@@ -136,7 +136,7 @@ function buildAndAssert(input: {
     if (p === undefined) {
       expect(world.countRelations(e, ChildOf)).toBe(0);
     } else {
-      expect(world.getParent(e, ChildOf)).toBe(entities[p]!);
+      expect(world.getParent(e, ChildOf)).toBe(entities[p]);
     }
   }
 
@@ -161,7 +161,7 @@ function buildAndAssert(input: {
     const p = cascadeParent[i];
     if (p !== undefined) {
       if (alive[p]!) {
-        expect(world.getParent(e, ChildOf)).toBe(entities[p]!);
+        expect(world.getParent(e, ChildOf)).toBe(entities[p]);
         expect(world.getChildren(entities[p]!, ChildOf)).toContain(e);
       } else {
         // Should have been cascade-killed — already checked exists

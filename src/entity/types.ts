@@ -99,7 +99,7 @@ export function isComponentId<T>(id: EntityId<T>): id is ComponentId<T> {
 /**
  * Check if an ID is an entity ID
  */
-export function isEntityId<T>(id: EntityId<T>): id is EntityId<T> {
+export function isEntityId<T>(id: EntityId<T>): id is EntityId<T, "entity"> {
   return id >= ENTITY_ID_START;
 }
 

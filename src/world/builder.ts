@@ -88,10 +88,10 @@ export class EntityBuilder {
 
     for (const def of this.components) {
       if (def.type === "component") {
-        this.world.set(entity, def.id, def.value as any);
+        this.world.set(entity, def.id, def.value);
       } else {
         const relationId = relation(def.componentId, def.targetId);
-        this.world.set(entity, relationId, def.value as any);
+        this.world.set(entity, relationId, def.value);
       }
     }
 

@@ -122,7 +122,7 @@ export class EntityViewImpl implements EntityView {
       return archetype.get(this._entity, componentType as WildcardRelationId<T>);
     }
 
-    const column = this.getCachedColumn(componentType as EntityId<T>);
+    const column = this.getCachedColumn(componentType);
     if (column !== undefined) {
       const data = column[this.index];
       if (data === MISSING_COMPONENT) {
@@ -153,19 +153,19 @@ export class EntityViewImpl implements EntityView {
       return undefined;
     }
 
-    const column = this.getCachedColumn(componentType as EntityId<T>);
+    const column = this.getCachedColumn(componentType);
     if (column !== undefined) {
       const data = column[this.index];
       if (data === MISSING_COMPONENT) return undefined;
       return { value: data as T };
     }
 
-    return archetype.getOptional(this._entity, componentType as EntityId<T>);
+    return archetype.getOptional(this._entity, componentType);
   }
 
   set(componentType: EntityId<any>, component?: any): void {
     if (arguments.length === 1) {
-      this.world.set(this._entity, componentType as EntityId<void>);
+      this.world.set(this._entity, componentType);
     } else {
       this.world.set(this._entity, componentType, component);
     }

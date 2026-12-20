@@ -5,7 +5,7 @@ import { getComponentIdByName, getComponentNameById, getDetailedIdType, relation
 // Serialization helpers for IDs
 // -----------------------------------------------------------------------------
 
-export type SerializedEntityId = number | string | { component: string; target: number | string | "*" };
+export type SerializedEntityId = number | string | { component: string; target: number | string };
 
 /**
  * Serialized state of EntityIdManager
@@ -44,7 +44,7 @@ function encodeEntityIdCore(id: EntityId<any>): SerializedEntityId {
         // Warn if component doesn't have a name; keep numeric fallback
         console.warn(`Component ID ${id} has no registered name, serializing as number`);
       }
-      return name || (id as number);
+      return name || id;
     }
     case "entity-relation": {
       const componentName = getComponentNameById(detailed.componentId);
@@ -57,7 +57,7 @@ function encodeEntityIdCore(id: EntityId<any>): SerializedEntityId {
     case "component-relation": {
       const componentName = getComponentNameById(detailed.componentId);
       // Safe: targetId is guaranteed to exist for component-relation type
-      const targetName = getComponentNameById(detailed.targetId as ComponentId);
+      const targetName = getComponentNameById(detailed.targetId);
       if (!componentName) {
         console.warn(`Component ID ${detailed.componentId} in relation has no registered name`);
       }
@@ -66,7 +66,7 @@ function encodeEntityIdCore(id: EntityId<any>): SerializedEntityId {
       }
       return {
         component: componentName || (detailed.componentId as number).toString(),
-        target: targetName || (detailed.targetId as number),
+        target: targetName || detailed.targetId,
       };
     }
     case "wildcard-relation": {
@@ -77,7 +77,7 @@ function encodeEntityIdCore(id: EntityId<any>): SerializedEntityId {
       return { component: componentName || (detailed.componentId as number).toString(), target: "*" };
     }
     default:
-      return id as number;
+      return id;
   }
 }
 

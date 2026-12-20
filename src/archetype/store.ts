@@ -22,7 +22,7 @@ type RelationEntry =
  */
 export interface SparseStore {
   // High-frequency per-(entity, relation) operations (get/set/has/remove, structural changes)
-  getValue(entityId: EntityId, relationType: EntityId<any>): any | undefined;
+  getValue(entityId: EntityId, relationType: EntityId<any>): any;
   /**
    * Presence check independent of payload value.
    * Required because void / tag relations store `undefined` as a legitimate value —
@@ -91,7 +91,7 @@ export class SparseStoreImpl implements SparseStore {
    */
   private entityIndex = new Map<EntityId, Set<EntityId<any>>>();
 
-  getValue(entityId: EntityId, relationType: EntityId<any>): any | undefined {
+  getValue(entityId: EntityId, relationType: EntityId<any>): any {
     const componentId = getComponentIdFromRelationId(relationType);
     if (componentId === undefined) return undefined;
 

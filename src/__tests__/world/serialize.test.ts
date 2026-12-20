@@ -224,7 +224,7 @@ describe("World serialization", () => {
     // Sparse relations appear as a concrete pair; the archetype may also list a wildcard column.
     const relEntry = dumpedEntity!.components.find((c) => {
       if (typeof c.type !== "object" || c.type === null) return false;
-      const t = c.type as { component: string; target: number | string };
+      const t = c.type;
       return t.component === "DumpSkipSerEphemeralRel" && t.target === target;
     });
     expect(relEntry).toBeDefined();

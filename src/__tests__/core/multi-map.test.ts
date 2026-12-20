@@ -13,7 +13,7 @@ describe("MultiMap", () => {
     expect(mm.valueCount).toBe(3);
 
     const aValues = mm.get("a");
-    expect(Array.from(aValues).sort()).toEqual([1, 2]);
+    expect(Array.from(aValues).sort((a, b) => a - b)).toEqual([1, 2]);
     expect(Array.from(mm.get("c"))).toEqual([]);
   });
 

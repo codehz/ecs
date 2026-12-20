@@ -145,24 +145,22 @@ function main() {
     .build();
 
   // Create a grandchild so propagation traverses multiple levels
-  const muzzle = world
+  world
     .spawn()
     .with(Name, { value: "Muzzle" })
     .with(LocalTransform, { x: 1.5, y: 0.5, rotation: 0, scale: 1 })
     .with(WorldTransform, { x: 0, y: 0, rotation: 0, scale: 1 })
     .with(relation(ChildOf, turret))
     .build();
-  void muzzle;
 
   // Create a second root entity to show independent hierarchies
-  const drone = world
+  world
     .spawn()
     .with(Name, { value: "Drone" })
     .with(LocalTransform, { x: -4, y: 3, rotation: 15, scale: 0.75 })
     .with(WorldTransform, { x: -4, y: 3, rotation: 15, scale: 0.75 })
     .with(LinearVelocity, { x: 0.5, y: -0.25 })
     .build();
-  void drone;
 
   // Execute initial sync
   world.sync();

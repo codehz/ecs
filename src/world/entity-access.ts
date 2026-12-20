@@ -46,7 +46,7 @@ export class EntityAccess {
     // Dense relations have no archetype marker; sparse markers only prove the
     // archetype *can* hold edges, not that this entity has any. Match get/getOptional.
     if (isWildcardRelationId(componentType)) {
-      const relations = archetype.get(entityId, componentType as WildcardRelationId<T>);
+      const relations = archetype.get(entityId, componentType);
       return relations.length > 0;
     }
 
@@ -67,7 +67,7 @@ export class EntityAccess {
       if (isWildcardRelationId(componentType as EntityId<any>)) {
         return this.componentEntities.getWildcard(entityId, componentType as WildcardRelationId<T>);
       }
-      return this.componentEntities.get(entityId, componentType as EntityId<T>);
+      return this.componentEntities.get(entityId, componentType);
     }
 
     const archetype = this.entityToArchetype.get(entityId);

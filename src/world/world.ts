@@ -248,7 +248,7 @@ export class World {
    */
   set<T>(entityId: EntityId, componentType: EntityId<T>, component: NoInfer<T>): void;
   /** Internal implementation for `set()` overloads. */
-  set(entityId: EntityId | ComponentId, componentTypeOrComponent?: EntityId | any, maybeComponent?: any): void {
+  set(entityId: EntityId | ComponentId, componentTypeOrComponent?: any, maybeComponent?: any): void {
     const {
       entityId: targetEntityId,
       componentType,
@@ -908,7 +908,7 @@ export class World {
     // Delegate to createQuery so sparse/wildcard entity-level filters stay consistent.
     using query = this.createQuery(componentTypes);
     if (includeComponents) {
-      return query.getEntitiesWithComponents(componentTypes as EntityId<any>[]);
+      return query.getEntitiesWithComponents(componentTypes);
     }
     return query.getEntities();
   }
@@ -947,11 +947,7 @@ export class World {
    * const newWorld = new World(savedData);
    */
   serialize(): SerializedWorld {
-    return serializeWorld(
-      this.archetypeManager.archetypes as Archetype[],
-      this.componentEntities,
-      this.entityIdManager,
-    );
+    return serializeWorld(this.archetypeManager.archetypes, this.componentEntities, this.entityIdManager);
   }
 
   /**
@@ -982,11 +978,8 @@ export class World {
    * console.log(JSON.stringify(debug, null, 2));
    */
   dump(): SerializedWorld {
-    return serializeWorld(
-      this.archetypeManager.archetypes as Archetype[],
-      this.componentEntities,
-      this.entityIdManager,
-      { includeSkipSerialize: true },
-    );
+    return serializeWorld(this.archetypeManager.archetypes, this.componentEntities, this.entityIdManager, {
+      includeSkipSerialize: true,
+    });
   }
 }
