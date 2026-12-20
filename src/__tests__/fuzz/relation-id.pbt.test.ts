@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import {
   COMPONENT_ID_MAX,
@@ -35,8 +35,8 @@ const targetArb = fc.oneof(
 );
 
 describe("PBT: relation ID encode/decode", () => {
-  it("relation → decodeRelationId is a round-trip", () => {
-    fc.assert(
+  it("relation → decodeRelationId is a round-trip", async () => {
+    await fc.assert(
       fc.property(componentIdArb, targetArb, (comp, target) => {
         const id = relation(comp, target as any);
         expect(isRelationId(id)).toBe(true);
@@ -78,8 +78,8 @@ describe("PBT: relation ID encode/decode", () => {
     );
   });
 
-  it("decodeRelationRaw is consistent with decodeRelationId for valid relations", () => {
-    fc.assert(
+  it("decodeRelationRaw is consistent with decodeRelationId for valid relations", async () => {
+    await fc.assert(
       fc.property(componentIdArb, targetArb, (comp, target) => {
         const id = relation(comp, target as any);
         const raw = decodeRelationRaw(id);
@@ -96,8 +96,8 @@ describe("PBT: relation ID encode/decode", () => {
     );
   });
 
-  it("getDetailedIdType / getIdType agree with relation shape", () => {
-    fc.assert(
+  it("getDetailedIdType / getIdType agree with relation shape", async () => {
+    await fc.assert(
       fc.property(componentIdArb, targetArb, (comp, target) => {
         const id = relation(comp, target as any);
         const detailed = getDetailedIdType(id);
@@ -123,8 +123,8 @@ describe("PBT: relation ID encode/decode", () => {
     );
   });
 
-  it("rejects invalid relation constructors", () => {
-    fc.assert(
+  it("rejects invalid relation constructors", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.constant(0),
@@ -139,7 +139,7 @@ describe("PBT: relation ID encode/decode", () => {
       pbtAssertOptions,
     );
 
-    fc.assert(
+    await fc.assert(
       fc.property(
         componentIdArb,
         fc.oneof(fc.constant(-1), fc.integer({ min: -10_000, max: -1 }), fc.constant(Number.NaN)),
@@ -151,8 +151,8 @@ describe("PBT: relation ID encode/decode", () => {
     );
   });
 
-  it("non-relation IDs are not classified as relations", () => {
-    fc.assert(
+  it("non-relation IDs are not classified as relations", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.integer({ min: 1, max: COMPONENT_ID_MAX }),

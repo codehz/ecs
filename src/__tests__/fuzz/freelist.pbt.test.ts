@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { component, ENTITY_ID_START, type EntityId, EntityIdManager, relation } from "../../entity";
 import { World } from "../../world/world";
@@ -336,8 +336,8 @@ function runWorldRecycleOps(ops: WorldOp[]): void {
 }
 
 describe("PBT: EntityId freelist", () => {
-  it("EntityIdManager allocate/free matches LIFO model", () => {
-    fc.assert(
+  it("EntityIdManager allocate/free matches LIFO model", async () => {
+    await fc.assert(
       fc.property(allocOpsArb, (ops) => {
         runIdManagerOps(ops);
       }),
@@ -345,8 +345,8 @@ describe("PBT: EntityId freelist", () => {
     );
   });
 
-  it("World recycled entity ids carry no ghost components or reverse refs", () => {
-    fc.assert(
+  it("World recycled entity ids carry no ghost components or reverse refs", async () => {
+    await fc.assert(
       fc.property(worldOpsArb, (ops) => {
         runWorldRecycleOps(ops);
       }),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { component, type EntityId, relation } from "../../entity";
 import { World } from "../../world/world";
@@ -213,8 +213,8 @@ function buildAndAssert(input: {
 const chainArb = fc.integer({ min: 2, max: 15 });
 
 describe("PBT: cascade delete graphs", () => {
-  it("random exclusive cascade forest + watches matches BFS oracle", () => {
-    fc.assert(
+  it("random exclusive cascade forest + watches matches BFS oracle", async () => {
+    await fc.assert(
       fc.property(graphArb, (g) => {
         buildAndAssert(g);
       }),
@@ -222,8 +222,8 @@ describe("PBT: cascade delete graphs", () => {
     );
   });
 
-  it("linear cascade chain: delete root kills entire chain", () => {
-    fc.assert(
+  it("linear cascade chain: delete root kills entire chain", async () => {
+    await fc.assert(
       fc.property(chainArb, (k) => {
         const world = new World();
         const nodes: EntityId[] = [];
@@ -245,8 +245,8 @@ describe("PBT: cascade delete graphs", () => {
     );
   });
 
-  it("delete leaf does not kill ancestors", () => {
-    fc.assert(
+  it("delete leaf does not kill ancestors", async () => {
+    await fc.assert(
       fc.property(chainArb, (k) => {
         const world = new World();
         const nodes: EntityId[] = [];

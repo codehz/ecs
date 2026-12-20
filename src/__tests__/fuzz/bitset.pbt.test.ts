@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { BitSet } from "../../utils/bit-set";
 import { pbtAssertOptions } from "./config";
@@ -110,8 +110,8 @@ function assertAgree(bs: BitSet, model: ModelBitSet): void {
 }
 
 describe("PBT: BitSet model agreement", () => {
-  it("random op sequences match boolean[] oracle", () => {
-    fc.assert(
+  it("random op sequences match boolean[] oracle", async () => {
+    await fc.assert(
       fc.property(
         fc
           .integer({ min: 1, max: 160 })
@@ -129,8 +129,8 @@ describe("PBT: BitSet model agreement", () => {
     );
   });
 
-  it("setRange then anyClearInRange agrees with model for random ranges", () => {
-    fc.assert(
+  it("setRange then anyClearInRange agrees with model for random ranges", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 32, max: 256 }),
         fc.integer({ min: -5, max: 300 }),

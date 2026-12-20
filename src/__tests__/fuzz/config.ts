@@ -1,4 +1,4 @@
-import type fc from "fast-check";
+import type * as fc from "fast-check";
 
 /** Default runs for PR / local `bun test` — keep under a second per file. */
 export const PBT_NUM_RUNS = 100;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { component, type ComponentId, type EntityId, relation } from "../../entity";
 import type { Query } from "../../query/query";
@@ -266,8 +266,8 @@ function runOps(ops: Op[]): void {
 }
 
 describe("PBT: World random op sequences", () => {
-  it("invariants hold after random new/set/remove/relation/delete/sync sequences", () => {
-    fc.assert(
+  it("invariants hold after random new/set/remove/relation/delete/sync sequences", async () => {
+    await fc.assert(
       fc.property(opsArb, (ops) => {
         runOps(ops);
       }),
@@ -276,8 +276,8 @@ describe("PBT: World random op sequences", () => {
     );
   });
 
-  it("exclusive relation never exceeds one target after sync", () => {
-    fc.assert(
+  it("exclusive relation never exceeds one target after sync", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 2, max: 8 }),
         fc.array(fc.tuple(fc.nat({ max: 7 }), fc.nat({ max: 7 })), { minLength: 1, maxLength: 20 }),

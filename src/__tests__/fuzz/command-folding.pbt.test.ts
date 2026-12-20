@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { component, type EntityId, relation } from "../../entity";
 import { World } from "../../world/world";
@@ -306,8 +306,8 @@ function runScenario(n: number, frames: Frame[]): void {
 }
 
 describe("PBT: same-frame command folding", () => {
-  it("plain set/remove last-op-wins and exclusive last target match shadow", () => {
-    fc.assert(
+  it("plain set/remove last-op-wins and exclusive last target match shadow", async () => {
+    await fc.assert(
       fc.property(scenarioArb, ({ n, frames }) => {
         runScenario(n, frames);
       }),
@@ -315,8 +315,8 @@ describe("PBT: same-frame command folding", () => {
     );
   });
 
-  it("set then remove in one frame leaves component absent", () => {
-    fc.assert(
+  it("set then remove in one frame leaves component absent", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -100, max: 100 }), (value) => {
         const world = new World();
         const e = world.new();
@@ -330,8 +330,8 @@ describe("PBT: same-frame command folding", () => {
     );
   });
 
-  it("remove then set in one frame leaves final value", () => {
-    fc.assert(
+  it("remove then set in one frame leaves final value", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -100, max: 100 }), fc.integer({ min: -100, max: 100 }), (v1, v2) => {
         const world = new World();
         const e = world.new();
@@ -346,8 +346,8 @@ describe("PBT: same-frame command folding", () => {
     );
   });
 
-  it("exclusive multi-set same frame: last target wins (sparse + dense)", () => {
-    fc.assert(
+  it("exclusive multi-set same frame: last target wins (sparse + dense)", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 3, max: 8 }),
         fc.array(fc.nat({ max: 7 }), { minLength: 1, maxLength: 10 }),

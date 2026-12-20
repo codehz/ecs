@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { component, type ComponentId, type EntityId, relation } from "../../entity";
 import { World } from "../../world/world";
@@ -207,8 +207,8 @@ function runPair(n: number, ops: Op[]): void {
 }
 
 describe("PBT: sparse vs dense exclusive relation symmetry", () => {
-  it("same op stream yields identical parent/child topology", () => {
-    fc.assert(
+  it("same op stream yields identical parent/child topology", async () => {
+    await fc.assert(
       fc.property(opsArb, ({ n, ops }) => {
         runPair(n, ops);
       }),
@@ -216,9 +216,9 @@ describe("PBT: sparse vs dense exclusive relation symmetry", () => {
     );
   });
 
-  it("non-exclusive multi-target sparse and dense stay multi-edge consistent", () => {
+  it("non-exclusive multi-target sparse and dense stay multi-edge consistent", async () => {
     // Non-exclusive: many targets allowed; still has↔sources agreement per mode.
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 3, max: 8 }),
         fc.array(fc.tuple(fc.nat({ max: 7 }), fc.nat({ max: 7 })), { minLength: 1, maxLength: 25 }),

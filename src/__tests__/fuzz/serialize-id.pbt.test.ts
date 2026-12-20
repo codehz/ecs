@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import {
   component,
@@ -47,11 +47,11 @@ const namedEncodableIdArb = fc.oneof(
 );
 
 describe("PBT: serialize ID codec", () => {
-  it("encode → decode round-trips anonymous (numeric) IDs", () => {
+  it("encode → decode round-trips anonymous (numeric) IDs", async () => {
     const warn = console.warn;
     console.warn = () => {};
     try {
-      fc.assert(
+      await fc.assert(
         fc.property(anonEncodableIdArb, (id) => {
           const encoded = encodeEntityId(id);
           const decoded = decodeSerializedId(encoded);
@@ -70,8 +70,8 @@ describe("PBT: serialize ID codec", () => {
     }
   });
 
-  it("encode → decode round-trips named components and their relations", () => {
-    fc.assert(
+  it("encode → decode round-trips named components and their relations", async () => {
+    await fc.assert(
       fc.property(namedEncodableIdArb, (id) => {
         const encoded = encodeEntityId(id);
         const decoded = decodeSerializedId(encoded);
@@ -81,8 +81,8 @@ describe("PBT: serialize ID codec", () => {
     );
   });
 
-  it("numeric SerializedEntityId is identity under decode", () => {
-    fc.assert(
+  it("numeric SerializedEntityId is identity under decode", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.integer({ min: 1, max: COMPONENT_ID_MAX }),
