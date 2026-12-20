@@ -39,15 +39,7 @@
     "url": "https://github.com/codehz/ecs"
   },
   "scripts": {
-    "test": "bun test",
-    "demo": "bun run examples/simple.ts",
-    "release": "bun run scripts/build.ts",
-    "prepare": "husky",
-    "lint": "bun lint",
-    "lint:fix": "bun lint --fix",
-    "format": "bun fmt",
-    "format:check": "bun fmt --check",
-    "check": "bun check"
+    "prepare": "husky"
   },
   "peerDependencies": {
     "typescript": "^6 || ^7"

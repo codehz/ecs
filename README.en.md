@@ -467,8 +467,7 @@ examples/
 └── tag-filtering.ts          # Tag filtering example
 
 scripts/
-├── build.ts                 # Build script
-└── release.ts               # Release script
+└── build.ts                 # Build script
 ```
 
 ## Development

@@ -481,8 +481,7 @@ examples/
 └── tag-filtering.ts         # 标签过滤示例
 
 scripts/
-├── build.ts                 # 构建脚本
-└── release.ts               # 发布脚本
+└── build.ts                 # 构建脚本
 ```
 
 ## 开发

@@ -33,7 +33,7 @@ jobs:
         run: bun test
 
       - name: Release
-        run: bun run release
+        run: bun run scripts/build.ts
 
       - name: Publish
         run: npm publish

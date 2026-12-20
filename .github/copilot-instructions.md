@@ -18,7 +18,7 @@
   - `src/testing/` — test utilities (exported as `@codehz/ecs/testing`)
 - Entry exports: `src/index.ts` unified external API.
 - Examples: `examples/simple.ts`, `examples/advanced-scheduling.ts`, `examples/parent-child-hierarchy.ts`, etc.
-- Build: `scripts/build.ts` (`bun run scripts/build.ts` / `bun run release`).
+- Build: `scripts/build.ts` (`bun run scripts/build.ts`).
 - Usage skill for app code: `skills/ecs/SKILL.md`.
 
 ## Internal Layering (Core / Relations / Facade)
