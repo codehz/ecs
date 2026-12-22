@@ -108,17 +108,18 @@ export class CommandBuffer {
       // 2) destroy/cascade after — fixes same-frame `delete(target); set(child, rel→target)`
       //    (otherwise destroy runs with an empty reverse index and the later set orphans a
       //    reverse ref onto a freelist-reused ID).
-      const destroyBatches: Array<{ entityId: EntityId; commands: Command[] }> = [];
+      const destroyBatches: Command[][] = [];
       for (const [entityId, commands] of entityCommands) {
         if (commands.some((cmd) => cmd.type === "destroy")) {
-          destroyBatches.push({ entityId, commands });
+          destroyBatches.push(commands);
         } else {
           this.executeEntityCommands(entityId, commands);
           pool.push(commands);
         }
       }
-      for (const { entityId, commands } of destroyBatches) {
-        this.executeEntityCommands(entityId, commands);
+      for (const commands of destroyBatches) {
+        // Each bucket is non-empty and belongs to exactly one entity.
+        this.executeEntityCommands(commands[0]!.entityId, commands);
         pool.push(commands);
       }
       entityCommands.clear();

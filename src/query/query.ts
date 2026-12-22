@@ -8,13 +8,16 @@ import { type EntityView, EntityViewImpl } from "./entity-view";
 import { matchesComponentTypes, matchesFilter, type QueryFilter } from "./filter";
 import type { QueryRegistry } from "./registry";
 
-function isSpecificSparseRelation(type: EntityId<any>): boolean {
-  const detailedType = getDetailedIdType(type);
-  return (
-    (detailedType.type === "entity-relation" || detailedType.type === "component-relation") &&
-    detailedType.componentId !== undefined &&
-    isSparseComponent(detailedType.componentId)
-  );
+function relationFilterKind(type: EntityId<any>): "wildcard" | "sparse" | undefined {
+  const detail = getDetailedIdType(type);
+  if (detail.type === "wildcard-relation") return "wildcard";
+  if (
+    (detail.type === "entity-relation" || detail.type === "component-relation") &&
+    isSparseComponent(detail.componentId)
+  ) {
+    return "sparse";
+  }
+  return undefined;
 }
 
 /**
@@ -58,20 +61,25 @@ export class Query {
    */
   constructor(world: World, componentTypes: EntityId<any>[], filter: QueryFilter = {}, registry?: QueryRegistry) {
     this.world = world;
-    this.componentTypes = normalizeComponentTypes(componentTypes);
+    const sortedTypes = normalizeComponentTypes(componentTypes);
+    this.componentTypes = sortedTypes;
     this.filter = filter;
-    // Pre-compute wildcard types once
-    this.wildcardTypes = this.componentTypes.filter(
-      (ct) => getDetailedIdType(ct).type === "wildcard-relation",
-    ) as WildcardRelationId<any>[];
-    // Pre-compute specific sparse relation types that need entity-level filtering
-    this.specificSparseRelationTypes = this.componentTypes.filter(isSpecificSparseRelation);
-    // Negative specific sparse targets: archetype signature cannot exclude them
-    this.negativeSpecificSparseRelationTypes = (filter.negativeComponentTypes ?? []).filter(isSpecificSparseRelation);
-    this.needsEntityFilter =
-      this.wildcardTypes.length > 0 ||
-      this.specificSparseRelationTypes.length > 0 ||
-      this.negativeSpecificSparseRelationTypes.length > 0;
+    const wildcards: WildcardRelationId<any>[] = [];
+    const sparse: EntityId<any>[] = [];
+    for (const type of sortedTypes) {
+      const kind = relationFilterKind(type);
+      if (kind === "wildcard") {
+        wildcards.push(type as WildcardRelationId<any>);
+      } else if (kind === "sparse") {
+        sparse.push(type);
+      }
+    }
+    // Negative specific sparse targets cannot be excluded by archetype signature.
+    const negativeSparse = filter.negativeComponentTypes?.filter((type) => relationFilterKind(type) === "sparse") ?? [];
+    this.wildcardTypes = wildcards;
+    this.specificSparseRelationTypes = sparse;
+    this.negativeSpecificSparseRelationTypes = negativeSparse;
+    this.needsEntityFilter = wildcards.length > 0 || sparse.length > 0 || negativeSparse.length > 0;
     this.updateCache();
     // Register with registry for archetype updates
     if (registry) {
@@ -372,7 +380,7 @@ export class Query {
     }
 
     // Fast path: no entity filter and component is stored as an archetype column
-    if (!this.needsEntityFilter && !isSpecificSparseRelation(componentType)) {
+    if (!this.needsEntityFilter && relationFilterKind(componentType) !== "sparse") {
       const result: T[] = [];
       for (const archetype of this.cachedArchetypes) {
         for (const data of archetype.getComponentData(componentType)) {

@@ -1,7 +1,7 @@
 import { Archetype } from "../archetype/archetype";
 import { filterRegularComponentTypes } from "../archetype/helpers";
 import type { SparseStore } from "../archetype/store";
-import { normalizeComponentTypes } from "../component/type-utils";
+import { sortComponentTypesInPlace } from "../component/type-utils";
 import type { EntityId } from "../entity";
 import {
   getComponentIdFromRelationId,
@@ -13,7 +13,6 @@ import {
 import { matchesComponentTypes, matchesFilter } from "../query/filter";
 import type { QueryRegistry } from "../query/registry";
 import type { LifecycleHookEntry } from "../types";
-import { getOrCompute } from "../utils/utils";
 
 /**
  * Context provided to ArchetypeManager for notifying dependent systems
@@ -68,11 +67,17 @@ export class ArchetypeManager {
 
   /** Primary entry point — memoized archetype creation/lookup. */
   ensureArchetype(componentTypes: Iterable<EntityId<any>>): Archetype {
-    const regularTypes = filterRegularComponentTypes(componentTypes);
-    const sortedTypes = normalizeComponentTypes(regularTypes);
+    // Filtering already produces a fresh array; sort it without a second copy.
+    const sortedTypes = filterRegularComponentTypes(componentTypes);
+    sortComponentTypesInPlace(sortedTypes);
     const hashKey = this.createArchetypeSignature(sortedTypes);
 
-    return getOrCompute(this.archetypeBySignature, hashKey, () => this.createNewArchetype(sortedTypes));
+    const cached = this.archetypeBySignature.get(hashKey);
+    if (cached !== undefined) return cached;
+
+    const archetype = this.createNewArchetype(sortedTypes);
+    this.archetypeBySignature.set(hashKey, archetype);
+    return archetype;
   }
 
   getArchetypeForEntity(entityId: EntityId): Archetype | undefined {
@@ -115,11 +120,13 @@ export class ArchetypeManager {
 
     for (const { componentId, relationId } of markerRelations) {
       const markerSet = this.archetypesByComponent.get(relationId);
-      const archetypesWithMarker = markerSet ? Array.from(markerSet) : [];
-      matchingArchetypes =
-        matchingArchetypes.length === 0
-          ? archetypesWithMarker
-          : matchingArchetypes.filter((a) => markerSet?.has(a) || a.hasRelationWithComponentId(componentId));
+      if (matchingArchetypes.length === 0) {
+        if (markerSet) matchingArchetypes = Array.from(markerSet);
+      } else {
+        matchingArchetypes = matchingArchetypes.filter(
+          (a) => markerSet?.has(a) || a.hasRelationWithComponentId(componentId),
+        );
+      }
     }
 
     return matchingArchetypes;
@@ -132,32 +139,37 @@ export class ArchetypeManager {
       return set ? Array.from(set) : [];
     }
 
-    // Sort by Set size, intersect starting from the smallest
-    const sets = componentTypes
-      .map((type) => this.archetypesByComponent.get(type))
-      .filter((s): s is Set<Archetype> => s !== undefined && s.size > 0)
-      .sort((a, b) => a.size - b.size);
-
-    if (sets.length === 0) return [];
-    if (sets.length < componentTypes.length) return []; // One component has no matching archetypes
-
-    const smallest = sets[0]!;
-
-    // 2-component fast path
-    if (sets.length === 2) {
-      const other = sets[1]!;
-      return Array.from(smallest).filter((a) => other.has(a));
-    }
-
-    // Multi-component intersection
-    const result = new Set(smallest);
-    for (let i = 1; i < sets.length; i++) {
-      for (const item of result) {
-        if (!sets[i]!.has(item)) result.delete(item);
+    if (componentTypes.length === 2) {
+      const first = this.archetypesByComponent.get(componentTypes[0]!);
+      const second = this.archetypesByComponent.get(componentTypes[1]!);
+      if (!first || !second) return [];
+      const smaller = first.size <= second.size ? first : second;
+      const other = smaller === first ? second : first;
+      const matches: Archetype[] = [];
+      for (const archetype of smaller) {
+        if (other.has(archetype)) matches.push(archetype);
       }
-      if (result.size === 0) return [];
+      return matches;
     }
-    return Array.from(result);
+
+    // Keep the first smallest set as the iteration source to preserve query order.
+    const sets: Set<Archetype>[] = [];
+    let smallest: Set<Archetype> | undefined;
+    for (const type of componentTypes) {
+      const set = this.archetypesByComponent.get(type);
+      if (!set || set.size === 0) return [];
+      if (!smallest || set.size < smallest.size) smallest = set;
+      sets.push(set);
+    }
+
+    const result: Archetype[] = [];
+    candidates: for (const archetype of smallest!) {
+      for (const set of sets) {
+        if (set !== smallest && !set.has(archetype)) continue candidates;
+      }
+      result.push(archetype);
+    }
+    return result;
   }
 
   // ------------------------------------------------------------------
